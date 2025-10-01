@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>本日の活動リソース</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Interフォントの読み込み */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&display=swap');
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        /* スクロールバーを非表示にする（コンテンツエリアの視認性向上） */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6">
+
+    <div class="max-w-xl mx-auto">
+        <!-- ヘッダーエリア -->
+        <header class="mb-6 pb-4 border-b border-blue-200">
+            <h1 class="text-3xl font-bold text-gray-800 tracking-tight">本日の活動データベース</h1>
+            <p class="mt-1 text-sm text-gray-500">最終更新：2025.10.01（「ぴのとれ」を追加）</p>
+        </header>
+
+        <!-- コンテンツ表示エリア -->
+        <div id="resource-list" class="space-y-8">
+            <!-- JavaScriptでコンテンツが挿入されます -->
+        </div>
+
+        <!-- フッター/連絡先 -->
+        <footer class="mt-10 pt-4 border-t border-blue-200 text-center text-sm text-gray-500">
+            <p>※リンク切れや追加してほしい情報などありましたら古賀(靖)までお願いします。</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // 元のドキュメントから抽出したデータ構造
+        const resources = [
+            { type: "Instagram", title: "むかたんママ", content: "知育玩具・工作" },
+            { type: "Instagram", title: "さちママ こどもと一緒に工作あそび", content: "折り紙・工作" },
+            { type: "Instagram", title: "たここ 工作好きな岡山県民", content: "工作" },
+            { type: "Instagram", title: "かかみ⌇100均で作る！工作マニア", content: "工作" },
+            { type: "Instagram", title: "陽気な課長", content: "遊び・レクリエーション" },
+            { type: "Instagram", title: "リハシャインみやこんじょ", content: "遊び・レクリエーション" },
+
+            { type: "Youtube", title: "折り紙チャンネル Origami Paper Craft", content: "季節・キャラクター折り紙" },
+            { type: "Youtube", title: "てんてんみみのおりがみチャンネル", content: "季節・キャラクター折り紙" },
+            { type: "Youtube", title: "おりがみあみごり", content: "キャラクター折り紙" },
+            { type: "Youtube", title: "ばぁばの折り紙チャンネル", content: "工作系折り紙" },
+            { type: "Youtube", title: "保育士バンク！チャンネル", content: "ショート動画に折り紙や工作" },
+            { type: "Youtube", title: "クラフトまつぼっくり CraftPineCone", content: "工作" },
+            { type: "Youtube", title: "なな〻1分で分かる簡単おうち遊び", content: "工作" },
+            { type: "Youtube", title: "【公式】わくわくさんの工作教室", content: "工作" },
+            { type: "Youtube", title: "【保育系YouTuber】 mocaちゃんTime", content: "手遊び・折り紙・知育玩具" },
+
+            { type: "Web", title: "ちびむすドリル", content: "幼・小・中向け学習プリント" },
+            { type: "Web", title: "ぷりんときっず", content: "幼・小向け学習プリント" },
+            { type: "Web", title: "こどもプリント", content: "幼・小向け学習プリント" },
+            { type: "Web", title: "学習プリント.com", content: "幼・小向け学習プリント" },
+            { type: "Web", title: "emoプリ", content: "知育プリント" },
+            { type: "Web", title: "Honda Kids", content: "知育プリント" },
+            { type: "Web", title: "ぴのとれ", content: "知育プリント・手作り教材" },
+            { type: "Web", title: "HoiClue\\[ほいくる\\]", content: "「特集」ページに季節の遊びなど" },
+
+            { type: "pinterest", title: "無料登録⇒検索で各種お役立ち情報", content: "" },
+        ];
+
+        const listContainer = document.getElementById('resource-list');
+
+        // リソースをタイプ（種別）ごとにグループ化
+        const groupedResources = resources.reduce((acc, resource) => {
+            if (!acc[resource.type]) {
+                acc[resource.type] = [];
+            }
+            acc[resource.type].push(resource);
+            return acc;
+        }, {});
+
+        // タイプに対応するアイコンと色を取得するヘルパー関数
+        function getTypeStyle(type) {
+            switch (type) {
+                case 'Instagram':
+                    return { icon: '📸', color: 'bg-pink-100 text-pink-700 border-pink-200' };
+                case 'Youtube':
+                    return { icon: '▶️', color: 'bg-red-100 text-red-700 border-red-200' };
+                case 'Web':
+                    return { icon: '🌐', color: 'bg-blue-100 text-blue-700 border-blue-200' };
+                case 'pinterest':
+                    return { icon: '📌', color: 'bg-green-100 text-green-700 border-green-200' };
+                default:
+                    return { icon: '📄', color: 'bg-gray-100 text-gray-700 border-gray-200' };
+            }
+        }
+
+        // HTML要素を生成してコンテナに追加
+        Object.keys(groupedResources).forEach(type => {
+            const group = groupedResources[type];
+            const { icon, color } = getTypeStyle(type);
+
+            // カテゴリのヘッダーを作成
+            const groupHeader = document.createElement('h2');
+            groupHeader.className = 'flex items-center text-xl font-bold text-gray-700 mb-4 pb-2 border-b-2 border-gray-300';
+            groupHeader.innerHTML = `${icon} <span class="ml-2">${type}</span>`;
+            listContainer.appendChild(groupHeader);
+
+            // リソースアイテムのリストを作成
+            const groupList = document.createElement('div');
+            groupList.className = 'space-y-4';
+            
+            group.forEach(resource => {
+                const itemDiv = document.createElement('div');
+                // リソースカードのデザイン
+                itemDiv.className = `p-4 border-l-4 ${color} rounded-lg shadow-sm transition duration-150 ease-in-out hover:shadow-md cursor-pointer`;
+                
+                const titleElement = document.createElement('p');
+                titleElement.className = 'text-base font-semibold text-gray-800 leading-tight';
+                titleElement.textContent = resource.title;
+
+                const contentElement = document.createElement('p');
+                contentElement.className = 'mt-1 text-sm text-gray-600';
+                contentElement.textContent = resource.content || '詳細情報なし';
+
+                itemDiv.appendChild(titleElement);
+                itemDiv.appendChild(contentElement);
+                groupList.appendChild(itemDiv);
+            });
+
+            listContainer.appendChild(groupList);
+        });
+
+    </script>
+</body>
+</html>
